@@ -1,33 +1,42 @@
 /* ==========================================================================
-   HISABKITAB 2026 MODERN SAAS DESIGN SYSTEM TOKENS
-   Clean, high-contrast, professional, and accessible.
+   HISABKITAB 2026 DESIGN SYSTEM TOKENS (DIRECTION 1: MIDNIGHT NAVY & ROYAL BLUE)
+   Full Light & Dark Theme Support with crisp SaaS contrast.
    ========================================================================== */
 
 :root {
-  /* Core Modern Slate Brand Tokens */
-  --color-forest:        #0F172A; /* Slate 900: Sidebar, primary actions, titles */
-  --color-forest-dark:   #020617; /* Slate 950: Pressed / deep brand */
-  --color-forest-hover:  #1E293B; /* Slate 800: Button hover */
-  --color-forest-subtle: #F1F5F9; /* Slate 100: Subtle badge / pill tint */
+  /* Navigation & Brand Surfaces */
+  --sidebar-bg:          #0F172A; /* Midnight Slate 900 */
+  --sidebar-footer-bg:   #020617; /* Deep Obsidian 950 */
+  --hero-navy-start:     #041B4E; /* Portfolio Midnight Navy */
+  --hero-navy-end:       #081229; /* Deep Midnight Base */
 
-  /* Clean Modern Surfaces (No Retro Yellowish Paper) */
-  --color-ivory:         #F8FAFC; /* Slate 50: Crisp, clean, modern SaaS background */
-  --color-paper:         #FFFFFF; /* Pure White: Cards, tables, sheets */
-  --color-stone:         #E2E8F0; /* Slate 200: 1px crisp hairline borders */
-  --color-stone-light:   #F1F5F9; /* Slate 100: Table headers, subtle card frames */
-  --color-stone-hover:   #CBD5E1; /* Slate 300: Hover border */
+  /* Heading & Core Slate Tokens */
+  --color-forest:        #0F172A; /* Headings & primary titles (Light) */
+  --color-forest-dark:   #020617; /* Deep Slate */
+  --color-forest-hover:  #1E293B; /* Slate 800 */
+  --color-forest-subtle: #F1F5F9; /* Subtle pill tint */
 
-  /* Modern Primary & Accent Colors */
-  --color-copper:        #2563EB; /* Royal Blue: Modern primary actions & badges */
-  --color-copper-dark:   #1D4ED8; /* Blue 700: Pressed */
-  --color-copper-hover:  #3B82F6; /* Blue 500: Hover */
-  --color-copper-subtle: #EFF6FF; /* Blue 50: Tinted badges */
+  /* Clean Light Surfaces */
+  --color-ivory:         #F8FAFC; /* App Canvas */
+  --color-paper:         #FFFFFF; /* Cards, tables, modals */
+  --color-paper-subtle:  #F8FAFC; /* Secondary card / footer tint */
+  --color-stone:         #E2E8F0; /* Crisp 1px borders */
+  --color-stone-light:   #F1F5F9; /* Table headers & subtle containers */
+  --color-stone-hover:   #CBD5E1; /* Hover borders */
+  --table-row-hover:     #F8FAFC;
+
+  /* Electric Royal Blue Primary & Accent Colors */
+  --color-copper:        #2563EB; /* Primary Royal Blue */
+  --color-copper-dark:   #1D4ED8; /* Pressed */
+  --color-copper-hover:  #3B82F6; /* Hover */
+  --color-copper-subtle: #EFF6FF; /* Tinted accent badges */
+  --color-terracotta:    #EF4444; /* Required field asterisk & alerts */
 
   /* Razor-Sharp Typography */
-  --color-charcoal:      #0F172A; /* Slate 900: High-contrast body text */
-  --color-muted:         #64748B; /* Slate 500: Clean metadata & helper text */
+  --color-charcoal:      #0F172A; /* Primary body text */
+  --color-muted:         #64748B; /* Helper & metadata text */
 
-  /* Modern Semantic Statuses */
+  /* Semantic Statuses */
   --status-paid-bg:      #ECFDF5;
   --status-paid-text:    #065F46;
   --status-paid-border:  #A7F3D0;
@@ -41,21 +50,66 @@
   --status-partial-border:#FDE68A;
 
   /* Typography Stacks */
-  --font-heading: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
   --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono:    'JetBrains Mono', 'Consolas', monospace;
 
-  /* Modern Elevated Shadows */
+  /* Elevated Shadows */
   --shadow-subtle: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-card:   0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08);
-  --shadow-modal:  0 20px 25px -5px rgb(0 0 0 / 0.12), 0 8px 10px -6px rgb(0 0 0 / 0.12);
+  --shadow-card:   0 1px 3px 0 rgb(0 0 0 / 0.07), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  --shadow-modal:  0 24px 48px -12px rgb(2 6 23 / 0.24);
 
-  /* Modern Dimensions */
-  --sidebar-width: 250px;
+  /* Layout Dimensions */
+  --sidebar-width: 256px;
   --sidebar-collapsed-width: 72px;
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
+}
+
+:root[data-theme="dark"] {
+  --sidebar-bg:          #060A14;
+  --sidebar-footer-bg:   #03060D;
+  --hero-navy-start:     #041B4E;
+  --hero-navy-end:       #050A18;
+
+  --color-forest:        #F1F5F9; /* High-contrast light titles in dark mode */
+  --color-forest-dark:   #0B1220;
+  --color-forest-hover:  #1E293B;
+  --color-forest-subtle: #1E293B;
+
+  --color-ivory:         #090D16; /* Obsidian Midnight Canvas */
+  --color-paper:         #111827; /* Elevated Card Surface */
+  --color-paper-subtle:  #0F172A; /* Modal Footers & Nested Panels */
+  --color-stone:         rgba(148, 163, 184, 0.18);
+  --color-stone-light:   #1A2334; /* Table Header & Input Wells */
+  --color-stone-hover:   rgba(148, 163, 184, 0.34);
+  --table-row-hover:     rgba(59, 130, 246, 0.08);
+
+  --color-copper:        #3B82F6; /* Luminous Electric Blue */
+  --color-copper-dark:   #2563EB;
+  --color-copper-hover:  #60A5FA;
+  --color-copper-subtle: rgba(59, 130, 246, 0.16);
+  --color-terracotta:    #F87171;
+
+  --color-charcoal:      #E2E8F0; /* Crisp Readable Text */
+  --color-muted:         #94A3B8; /* Muted Slate Labels */
+
+  --status-paid-bg:      rgba(16, 185, 129, 0.14);
+  --status-paid-text:    #6EE7B7;
+  --status-paid-border:  rgba(16, 185, 129, 0.32);
+
+  --status-unpaid-bg:    rgba(239, 68, 68, 0.15);
+  --status-unpaid-text:  #FCA5A5;
+  --status-unpaid-border:rgba(239, 68, 68, 0.32);
+
+  --status-partial-bg:   rgba(245, 158, 11, 0.15);
+  --status-partial-text: #FCD34D;
+  --status-partial-border:rgba(245, 158, 11, 0.32);
+
+  --shadow-subtle: 0 1px 2px 0 rgb(0 0 0 / 0.35);
+  --shadow-card:   0 4px 16px -2px rgb(0 0 0 / 0.45);
+  --shadow-modal:  0 25px 60px -12px rgb(0 0 0 / 0.72);
 }
 
 /* Base Reset & Typography */
@@ -157,21 +211,21 @@ h1, h2, h3, h4, h5, h6 {
   cursor: not-allowed;
 }
 
-/* Primary Button - Forest Green */
+/* Primary Button - Electric Royal Blue */
 .btn-primary {
-  background-color: var(--color-forest);
-  color: var(--color-paper);
-  border-color: var(--color-forest-dark);
+  background-color: var(--color-copper);
+  color: #FFFFFF;
+  border-color: var(--color-copper-dark);
   box-shadow: var(--shadow-subtle);
 }
 .btn-primary:hover:not(:disabled) {
-  background-color: var(--color-forest-hover);
+  background-color: var(--color-copper-hover);
 }
 .btn-primary:active:not(:disabled) {
-  background-color: var(--color-forest-dark);
+  background-color: var(--color-copper-dark);
 }
 
-/* Secondary Button - Paper White with Stone Border */
+/* Secondary Button - Paper Surface with Crisp Border */
 .btn-secondary {
   background-color: var(--color-paper);
   color: var(--color-charcoal);
@@ -180,13 +234,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 .btn-secondary:hover:not(:disabled) {
   background-color: var(--color-stone-light);
-  border-color: #c4baa9;
+  border-color: var(--color-stone-hover);
 }
 
-/* Copper Accent Button */
+/* Accent Button */
 .btn-copper {
   background-color: var(--color-copper);
-  color: var(--color-paper);
+  color: #FFFFFF;
   border-color: var(--color-copper-dark);
   box-shadow: var(--shadow-subtle);
 }
@@ -201,7 +255,7 @@ h1, h2, h3, h4, h5, h6 {
   border-color: transparent;
 }
 .btn-ghost:hover:not(:disabled) {
-  background-color: rgba(36, 60, 50, 0.06);
+  background-color: var(--color-stone-light);
   color: var(--color-charcoal);
 }
 
@@ -312,7 +366,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .ledger-table tr:hover td {
-  background-color: #faf8f5;
+  background-color: var(--table-row-hover);
 }
 
 /* Sticky Action Column for Ledger Tables (Always visible without horizontal zoom-out) */
@@ -321,7 +375,7 @@ h1, h2, h3, h4, h5, h6 {
   right: 0;
   background-color: var(--color-paper);
   z-index: 4;
-  box-shadow: -4px 0 8px rgba(36, 60, 50, 0.08);
+  box-shadow: -4px 0 8px rgba(15, 23, 42, 0.08);
 }
 
 thead th.table-sticky-actions {
@@ -330,7 +384,7 @@ thead th.table-sticky-actions {
 }
 
 .ledger-table tr:hover td.table-sticky-actions {
-  background-color: #faf8f5;
+  background-color: var(--table-row-hover);
 }
 
 /* Status Badges */
@@ -410,8 +464,8 @@ thead th.table-sticky-actions {
 }
 
 .form-input:focus, .form-select:focus, .form-textarea:focus {
-  border-color: var(--color-forest);
-  box-shadow: 0 0 0 2px rgba(36, 60, 50, 0.12);
+  border-color: var(--color-copper);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
 }
 
 .form-textarea {
@@ -632,8 +686,8 @@ thead th.table-sticky-actions {
 
 .modal-footer {
   padding: 12px 20px;
-  background-color: #faf8f5;
-  border-top: 1px solid var(--color-stone-light);
+  background-color: var(--color-paper-subtle);
+  border-top: 1px solid var(--color-stone);
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -684,9 +738,9 @@ thead th.table-sticky-actions {
 }
 
 .toast-success {
-  background-color: var(--color-forest);
-  color: var(--color-paper);
-  border: 1px solid var(--color-forest-dark);
+  background-color: #065F46;
+  color: #FFFFFF;
+  border: 1px solid #047857;
 }
 
 .toast-error {
@@ -696,9 +750,9 @@ thead th.table-sticky-actions {
 }
 
 .toast-info {
-  background-color: var(--color-copper);
+  background-color: var(--color-copper-dark);
   color: #ffffff;
-  border: 1px solid var(--color-copper-dark);
+  border: 1px solid var(--color-copper);
 }
 
 @keyframes slideIn {
@@ -718,13 +772,13 @@ thead th.table-sticky-actions {
 
 .app-header {
   flex-shrink: 0;
-  background-color: #ffffff;
+  background-color: var(--color-paper);
   border-bottom: 1px solid var(--color-stone);
   padding: 10px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  box-shadow: var(--shadow-subtle);
   z-index: 90;
   gap: 12px;
 }
@@ -894,4 +948,811 @@ thead th.table-sticky-actions {
   .form-grid-4 {
     grid-template-columns: 1fr !important;
   }
+}
+
+
+/* ==========================================================================
+   PORTFOLIO-INSPIRED SVG SPLASH PRELOADER (HisabKitab -> HK Hexagon)
+   ========================================================================== */
+
+.hk-splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  background: radial-gradient(circle at 50% 42%, #072669 0%, #041B4E 55%, #020E2B 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hk-splash-exit {
+  opacity: 0;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+
+.hk-splash-glow {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, rgba(4, 27, 78, 0) 70%);
+  pointer-events: none;
+}
+
+.hk-splash-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.hk-splash-hex-box {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hk-splash-monogram {
+  position: absolute;
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #F1F5F9;
+}
+
+.hk-splash-wordmark {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  text-shadow: 0 4px 22px rgba(96, 165, 250, 0.32);
+  line-height: 1.1;
+}
+
+.hk-splash-skip {
+  position: absolute;
+  bottom: 24px;
+  right: 28px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.hk-splash-skip:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   2026 BEHANCE / FIGMA SPLIT-SCREEN SAAS AUTHENTICATION SHELL
+   ========================================================================== */
+
+.auth-split-shell {
+  height: 100vh;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  background-color: var(--color-ivory);
+  overflow: hidden;
+}
+
+.auth-hero-panel {
+  position: relative;
+  height: 100vh;
+  background:
+    radial-gradient(circle at 86% 84%, rgba(37, 99, 235, 0.34) 0%, rgba(15, 52, 130, 0.22) 38%, rgba(4, 9, 24, 0) 70%),
+    linear-gradient(142deg, #030712 0%, #061332 52%, #0B2C6E 100%);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 48px;
+  overflow: hidden;
+}
+
+.auth-hero-dot-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.85) 15%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.85) 15%, transparent 78%);
+  pointer-events: none;
+}
+
+.auth-hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.auth-hero-orb-1 {
+  width: 340px;
+  height: 340px;
+  top: -80px;
+  right: -60px;
+  background: rgba(59, 130, 246, 0.22);
+}
+
+.auth-hero-orb-2 {
+  width: 320px;
+  height: 320px;
+  bottom: -90px;
+  left: -40px;
+  background: rgba(79, 70, 229, 0.22);
+}
+
+.auth-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.auth-hero-center-group {
+  width: 100%;
+  max-width: 530px;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-hero-bottom-corner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-hero-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.auth-hero-hex-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.24);
+}
+
+.auth-hero-brand-name {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.auth-hero-copy {
+  max-width: 480px;
+}
+
+.auth-hero-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 2.55vw, 34px);
+  font-weight: 800;
+  color: #F8FAFC;
+  margin: 0;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.auth-hero-headline-accent {
+  background: linear-gradient(90deg, #93C5FD 0%, #60A5FA 55%, #38BDF8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.auth-hero-lead {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(203, 213, 225, 0.8);
+  max-width: 440px;
+}
+
+.auth-help-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--color-stone);
+  background-color: var(--color-paper);
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.auth-help-btn:hover {
+  color: var(--color-charcoal);
+  border-color: var(--color-stone-hover);
+  background-color: var(--color-stone-light);
+}
+
+/* Floating Glassmorphic Bento Product Card (Zero Overlap Stack) */
+.auth-bento-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.auth-bento-card {
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.48) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 15px 18px;
+  box-shadow:
+    0 20px 44px -12px rgba(2, 6, 23, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.auth-bento-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.auth-bento-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #94A3B8;
+  letter-spacing: 0.02em;
+}
+
+.auth-bento-amount {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.025em;
+}
+
+.auth-bento-delta {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6EE7B7;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.auth-bento-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+  font-weight: 600;
+  color: #E2E8F0;
+}
+
+.auth-bento-live-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 8px #34D399;
+}
+
+.auth-bento-chart {
+  margin: 4px 0 14px;
+}
+
+.auth-bento-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.auth-bento-stat-tile {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.auth-bento-stat-key {
+  font-size: 10.5px;
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+.auth-bento-stat-val {
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.auth-bento-subrow {
+  display: flex;
+  width: 100%;
+}
+
+.auth-bento-activity-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  box-shadow: 0 14px 30px -8px rgba(2, 6, 23, 0.55);
+}
+
+.auth-bento-badge-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #93C5FD;
+  background: rgba(59, 130, 246, 0.18);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  padding: 3px 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.auth-bento-chip-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.18);
+  color: #6EE7B7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.auth-hero-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(148, 163, 184, 0.82);
+}
+
+.auth-hero-sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.5);
+}
+
+/* Right Minimalist SaaS Auth Panel */
+.auth-form-panel {
+  height: 100vh;
+  background-color: var(--color-paper);
+  color: var(--color-charcoal);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 40px;
+  overflow-y: auto;
+  position: relative;
+}
+
+.auth-form-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.auth-mobile-brand {
+  display: none;
+  margin-right: auto;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-forest);
+}
+
+.auth-mobile-brand-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #041B4E 0%, #2563EB 100%);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-form-inner {
+  width: 100%;
+  max-width: 384px;
+  margin: auto;
+  padding: 16px 0;
+}
+
+.auth-eyebrow-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: var(--color-copper-subtle);
+  color: var(--color-copper);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 10px;
+}
+
+.auth-form-title {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--color-forest);
+  margin: 0;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.auth-form-subtitle {
+  font-size: 13.5px;
+  color: var(--color-muted);
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+.auth-field-label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-charcoal);
+  margin-bottom: 7px;
+}
+
+/* Segmented Track Control (Linear / Figma Style) */
+.auth-segmented-track {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background-color: var(--color-stone-light);
+  border: 1px solid var(--color-stone);
+}
+
+.auth-segmented-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--color-muted);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.auth-segmented-btn:hover {
+  color: var(--color-charcoal);
+}
+
+.auth-segmented-btn.active {
+  background-color: var(--color-paper);
+  color: var(--color-copper);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.09);
+}
+
+:root[data-theme="dark"] .auth-segmented-btn.active {
+  background-color: #1E293B;
+  color: #60A5FA;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.auth-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-input-icon {
+  position: absolute;
+  left: 13px;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.auth-clean-input {
+  border-radius: 10px;
+  padding-top: 11px;
+  padding-bottom: 11px;
+  padding-left: 14px;
+  font-size: 13.5px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.auth-input-with-icon {
+  padding-left: 38px !important;
+}
+
+.auth-inline-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-copper);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.auth-inline-link:hover {
+  opacity: 0.82;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  height: 46px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  color: #FFFFFF;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow:
+    0 8px 20px -4px rgba(37, 99, 235, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.auth-submit-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  box-shadow:
+    0 10px 24px -4px rgba(37, 99, 235, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.auth-bottom-divider {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-stone);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.auth-form-footer {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--color-muted);
+  padding-top: 10px;
+}
+
+@media (max-width: 960px) {
+  .auth-split-shell {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+
+  .auth-form-panel {
+    order: 1;
+    height: auto;
+    padding: 22px 20px 28px;
+  }
+
+  .auth-mobile-brand {
+    display: inline-flex;
+  }
+
+  .auth-hero-panel {
+    order: 2;
+    height: auto;
+    padding: 32px 22px 40px;
+  }
+
+  .auth-bento-float-chip {
+    right: 0;
+  }
+}
+
+/* ==========================================================================
+   SIDEBAR WORKSPACE SWITCHER (Linear / Stripe Style)
+   ========================================================================== */
+
+.workspace-switcher-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #F8FAFC;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.workspace-switcher-card:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(96, 165, 250, 0.4);
+}
+
+.workspace-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  min-width: 248px;
+  background-color: #0F172A;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 12px;
+  box-shadow: 0 20px 44px -8px rgba(2, 6, 23, 0.65);
+  z-index: 1300;
+  padding: 8px;
+  color: #F8FAFC;
+}
+
+.workspace-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.14s ease;
+}
+
+.workspace-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.workspace-item.active {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(59, 130, 246, 0.38);
+}
+
+/* ==========================================================================
+   DARK MODE SURFACE & ELEMENT NORMALIZATION
+   ========================================================================== */
+
+:root[data-theme="dark"] .btn-danger {
+  background-color: rgba(239, 68, 68, 0.18);
+  color: #FCA5A5;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+:root[data-theme="dark"] .btn-danger-subtle {
+  background-color: rgba(239, 68, 68, 0.12);
+  color: #FCA5A5;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+:root[data-theme="dark"] .status-low-stock {
+  background-color: rgba(245, 158, 11, 0.16);
+  color: #FCD34D;
+  border-color: rgba(245, 158, 11, 0.32);
+}
+
+:root[data-theme="dark"] .status-out-stock {
+  background-color: rgba(239, 68, 68, 0.16);
+  color: #FCA5A5;
+  border-color: rgba(239, 68, 68, 0.32);
+}
+
+:root[data-theme="dark"] .ledger-table th {
+  color: #CBD5E1;
+}
+
+:root[data-theme="dark"] .table-sticky-actions {
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme="dark"] .modal-backdrop {
+  background-color: rgba(2, 6, 23, 0.72);
+}
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+  color-scheme: dark;
+}
+
+/* Cleanly adapt inline light backgrounds across nested cards/modals while leaving printable A4 paper white */
+:root[data-theme="dark"] .app-main [style*="background-color: rgb(255, 255, 255)"]:not(#print-tax-invoice):not(#print-tax-invoice *),
+:root[data-theme="dark"] .app-main [style*="background-color: #ffffff"]:not(#print-tax-invoice):not(#print-tax-invoice *),
+:root[data-theme="dark"] .app-main [style*="background-color: #FFFFFF"]:not(#print-tax-invoice):not(#print-tax-invoice *) {
+  background-color: var(--color-paper) !important;
+}
+
+:root[data-theme="dark"] .app-main [style*="background-color: rgb(248, 250, 252)"]:not(#print-tax-invoice):not(#print-tax-invoice *),
+:root[data-theme="dark"] .app-main [style*="background-color: rgb(241, 245, 249)"]:not(#print-tax-invoice):not(#print-tax-invoice *),
+:root[data-theme="dark"] .app-main [style*="background-color: rgb(248, 246, 240)"]:not(#print-tax-invoice):not(#print-tax-invoice *),
+:root[data-theme="dark"] .app-main [style*="background-color: rgb(241, 239, 233)"]:not(#print-tax-invoice):not(#print-tax-invoice *),
+:root[data-theme="dark"] .app-main [style*="background-color: #F8FAFC"]:not(#print-tax-invoice):not(#print-tax-invoice *),
+:root[data-theme="dark"] .app-main [style*="background-color: #f8fafc"]:not(#print-tax-invoice):not(#print-tax-invoice *),
+:root[data-theme="dark"] .app-main [style*="background-color: #F1F5F9"]:not(#print-tax-invoice):not(#print-tax-invoice *),
+:root[data-theme="dark"] .app-main [style*="background-color: #F8F6F0"]:not(#print-tax-invoice):not(#print-tax-invoice *),
+:root[data-theme="dark"] .app-main [style*="background-color: #F1EFE9"]:not(#print-tax-invoice):not(#print-tax-invoice *) {
+  background-color: var(--color-stone-light) !important;
+}
+
+:root[data-theme="dark"] .app-main [style*="color: rgb(15, 23, 42)"]:not(#print-tax-invoice):not(#print-tax-invoice *),
+:root[data-theme="dark"] .app-main [style*="color: rgb(30, 41, 59)"]:not(#print-tax-invoice):not(#print-tax-invoice *),
+:root[data-theme="dark"] .app-main [style*="color: rgb(51, 65, 85)"]:not(#print-tax-invoice):not(#print-tax-invoice *),
+:root[data-theme="dark"] .app-main [style*="color: #0F172A"]:not(#print-tax-invoice):not(#print-tax-invoice *),
+:root[data-theme="dark"] .app-main [style*="color: #1E293B"]:not(#print-tax-invoice):not(#print-tax-invoice *),
+:root[data-theme="dark"] .app-main [style*="color: #334155"]:not(#print-tax-invoice):not(#print-tax-invoice *) {
+  color: var(--color-charcoal) !important;
+}
+
+:root[data-theme="dark"] .modal-sheet [style*="background-color: rgb(255, 255, 255)"]:not(#print-tax-invoice):not(#print-tax-invoice *),
+:root[data-theme="dark"] .modal-sheet [style*="background-color: #ffffff"]:not(#print-tax-invoice):not(#print-tax-invoice *),
+:root[data-theme="dark"] .modal-sheet [style*="background-color: #FFFFFF"]:not(#print-tax-invoice):not(#print-tax-invoice *) {
+  background-color: var(--color-paper) !important;
+}
+
+:root[data-theme="dark"] .modal-sheet [style*="color: rgb(15, 23, 42)"]:not(#print-tax-invoice):not(#print-tax-invoice *),
+:root[data-theme="dark"] .modal-sheet [style*="color: rgb(30, 41, 59)"]:not(#print-tax-invoice):not(#print-tax-invoice *) {
+  color: var(--color-charcoal) !important;
 }

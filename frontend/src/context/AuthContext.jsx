@@ -27,8 +27,11 @@ export const AuthProvider = ({ children }) => {
     return sessionStorage.getItem('hisabkitab_token') || localStorage.getItem('hisabkitab_token');
   });
   const [isLoading, setIsLoading] = useState(false);
+  const [justAuthenticated, setJustAuthenticated] = useState(false);
   const [dataVersion, setDataVersion] = useState(0);
   const { showToast } = useToast();
+
+  const clearJustAuthenticated = () => setJustAuthenticated(false);
 
   const refreshData = () => setDataVersion((v) => v + 1);
 
@@ -123,6 +126,7 @@ export const AuthProvider = ({ children }) => {
         setBusiness(data.business);
       }
       setIsLoading(false);
+      setJustAuthenticated(true);
       showToast(`Welcome back, ${data.user.full_name}!`, 'success');
       return true;
     } catch (err) {
@@ -156,6 +160,7 @@ export const AuthProvider = ({ children }) => {
         setBusiness(data.business);
       }
       setIsLoading(false);
+      setJustAuthenticated(true);
       showToast(`Welcome to HisabKitab, ${data.user.full_name}! Your account is ready.`, 'success');
       return true;
     } catch (err) {
@@ -174,6 +179,8 @@ export const AuthProvider = ({ children }) => {
     setToken(null);
     setUser(null);
     setBusiness(null);
+    setBusinesses([]);
+    setJustAuthenticated(false);
     if (!silent) {
       showToast('Logged out securely.', 'info');
     }
@@ -202,6 +209,14 @@ export const AuthProvider = ({ children }) => {
       
       setUser(data.user);
       setBusiness(data.business);
+      try {
+        sessionStorage.setItem('hisabkitab_user', JSON.stringify(data.user));
+        localStorage.setItem('hisabkitab_user', JSON.stringify(data.user));
+        if (data.business) {
+          sessionStorage.setItem('hisabkitab_business', JSON.stringify(data.business));
+          localStorage.setItem('hisabkitab_business', JSON.stringify(data.business));
+        }
+      } catch (e) {}
       await fetchBusinesses();
       refreshData();
       showToast(data.message || 'Switched active store', 'success');
@@ -295,6 +310,8 @@ export const AuthProvider = ({ children }) => {
         canAccessInvoices: user?.role === 'admin' || user?.role === 'staff',
         canCreateInvoice: user?.role === 'admin' || user?.role === 'staff',
         isLoading,
+        justAuthenticated,
+        clearJustAuthenticated,
         login,
         signup,
         logout,

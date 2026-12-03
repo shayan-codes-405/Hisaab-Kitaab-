@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
-import { BrandLogo } from './components/BrandLogo';
+import { SplashPreloader } from './components/SplashPreloader';
 import { AdminManagementModal } from './components/AdminManagementModal';
 import { AuthView } from './views/AuthView';
 import { DashboardView } from './views/DashboardView';
@@ -11,7 +12,15 @@ import { InvoiceView } from './views/InvoiceView';
 import { InventoryView } from './views/InventoryView';
 
 const MainApplication = () => {
-  const { isAuthenticated, isLoading, isAdmin, user } = useAuth();
+  const {
+    isAuthenticated,
+    isLoading,
+    isAdmin,
+    user,
+    justAuthenticated,
+    clearJustAuthenticated
+  } = useAuth();
+
   const getDefaultTab = () => {
     if (isAdmin) return 'dashboard';
     if (user?.role === 'inventory_manager') return 'inventory';
@@ -61,68 +70,75 @@ const MainApplication = () => {
   };
 
   return (
-    <div className="app-layout">
-      {/* Collapsible Sidebar with strictly 3 primary items & Mobile Drawer support */}
-      <Sidebar
-        activeTab={activeTab}
-        setActiveTab={(tab) => {
-          setActiveTab(tab);
-          setMobileSidebarOpen(false);
-        }}
-        collapsed={sidebarCollapsed}
-        setCollapsed={setSidebarCollapsed}
-        mobileOpen={mobileSidebarOpen}
-        onCloseMobile={() => setMobileSidebarOpen(false)}
-      />
+    <>
+      {/* Post-Sign-In Welcome Transition Animation */}
+      {justAuthenticated && (
+        <SplashPreloader user={user} onFinish={clearJustAuthenticated} />
+      )}
 
-      {/* Main Content Area */}
-      <div className="app-main">
-        <Header
+      <div className="app-layout">
+        <Sidebar
           activeTab={activeTab}
-          onNewInvoice={handleNewInvoice}
-          onNewProduct={handleNewProduct}
-          onOpenAdminModal={() => setShowAdminModal(true)}
-          onToggleMobileSidebar={() => setMobileSidebarOpen((prev) => !prev)}
+          setActiveTab={(tab) => {
+            setActiveTab(tab);
+            setMobileSidebarOpen(false);
+          }}
+          collapsed={sidebarCollapsed}
+          setCollapsed={setSidebarCollapsed}
+          mobileOpen={mobileSidebarOpen}
+          onCloseMobile={() => setMobileSidebarOpen(false)}
         />
 
-        <AdminManagementModal
-          isOpen={showAdminModal}
-          onClose={() => setShowAdminModal(false)}
-        />
+        <div className="app-main">
+          <Header
+            activeTab={activeTab}
+            onNewInvoice={handleNewInvoice}
+            onNewProduct={handleNewProduct}
+            onOpenAdminModal={() => setShowAdminModal(true)}
+            onToggleMobileSidebar={() => setMobileSidebarOpen((prev) => !prev)}
+          />
 
-        <main className="content-viewport">
-          <div style={{ display: activeTab === 'dashboard' ? 'block' : 'none' }}>
-            <DashboardView
-              onNewInvoice={handleNewInvoice}
-              onNewProduct={handleNewProduct}
-              onViewInvoice={handleViewInvoiceFromDashboard}
-            />
-          </div>
+          <AdminManagementModal
+            isOpen={showAdminModal}
+            onClose={() => setShowAdminModal(false)}
+          />
 
-          <div style={{ display: activeTab === 'invoice' ? 'block' : 'none' }}>
-            <InvoiceView
-              viewInvoiceId={viewInvoiceId}
-              onClearViewInvoiceId={() => setViewInvoiceId(null)}
-              autoOpenCreator={openCreateInvoice}
-              onResetAutoOpen={() => setOpenCreateInvoice(false)}
-            />
-          </div>
+          <main className="content-viewport">
+            <div style={{ display: activeTab === 'dashboard' ? 'block' : 'none' }}>
+              <DashboardView
+                onNewInvoice={handleNewInvoice}
+                onNewProduct={handleNewProduct}
+                onViewInvoice={handleViewInvoiceFromDashboard}
+              />
+            </div>
 
-          <div style={{ display: activeTab === 'inventory' ? 'block' : 'none' }}>
-            <InventoryView />
-          </div>
-        </main>
+            <div style={{ display: activeTab === 'invoice' ? 'block' : 'none' }}>
+              <InvoiceView
+                viewInvoiceId={viewInvoiceId}
+                onClearViewInvoiceId={() => setViewInvoiceId(null)}
+                autoOpenCreator={openCreateInvoice}
+                onResetAutoOpen={() => setOpenCreateInvoice(false)}
+              />
+            </div>
+
+            <div style={{ display: activeTab === 'inventory' ? 'block' : 'none' }}>
+              <InventoryView />
+            </div>
+          </main>
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 
 export default function App() {
   return (
-    <ToastProvider>
-      <AuthProvider>
-        <MainApplication />
-      </AuthProvider>
-    </ToastProvider>
+    <ThemeProvider>
+      <ToastProvider>
+        <AuthProvider>
+          <MainApplication />
+        </AuthProvider>
+      </ToastProvider>
+    </ThemeProvider>
   );
 }

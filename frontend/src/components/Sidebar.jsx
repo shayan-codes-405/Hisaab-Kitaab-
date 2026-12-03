@@ -1,9 +1,10 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
 import { BrandLogo } from './BrandLogo';
+import { WorkspaceSwitcher } from './WorkspaceSwitcher';
 
 export const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed, mobileOpen = false, onCloseMobile }) => {
-  const { user, business, logout, isAdmin } = useAuth();
+  const { user, logout, isAdmin } = useAuth();
 
   const allNavItems = [
     {
@@ -69,7 +70,7 @@ export const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed, mobi
         className={`app-sidebar ${collapsed ? 'collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}
         style={{
           width: collapsed ? 'var(--sidebar-collapsed-width)' : 'var(--sidebar-width)',
-          backgroundColor: 'var(--color-forest)',
+          backgroundColor: 'var(--sidebar-bg)',
           color: '#ffffff',
           display: 'flex',
           flexDirection: 'column',
@@ -78,7 +79,7 @@ export const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed, mobi
           top: 0,
           height: '100vh',
           zIndex: 1100,
-          boxShadow: '2px 0 8px rgba(36,60,50,0.15)',
+          boxShadow: '2px 0 12px rgba(2, 6, 23, 0.22)',
           userSelect: 'none'
         }}
       >
@@ -148,8 +149,11 @@ export const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed, mobi
           )}
         </div>
 
+        {/* Workspace / Business Outlet Switcher */}
+        <WorkspaceSwitcher collapsed={collapsed} />
+
         {collapsed && (
-          <div style={{ display: 'flex', justifyContent: 'center', padding: '12px 0' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', padding: '10px 0 4px' }}>
             <button
               onClick={() => setCollapsed(false)}
               title="Expand Sidebar"
@@ -218,7 +222,7 @@ export const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed, mobi
           style={{
             padding: collapsed ? '16px 8px' : '16px 16px',
             borderTop: '1px solid rgba(255,255,255,0.1)',
-            backgroundColor: 'var(--color-forest-dark)'
+            backgroundColor: 'var(--sidebar-footer-bg)'
           }}
         >
           <div

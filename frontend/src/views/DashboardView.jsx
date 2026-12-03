@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -61,6 +62,7 @@ const AnimatedCurrency = ({ value, duration = 650 }) => {
 
 export const DashboardView = ({ onNewInvoice, onNewProduct, onViewInvoice }) => {
   const { apiFetch, dataVersion, business, businesses, isAdmin } = useAuth();
+  const { isDark } = useTheme();
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState(null);
 
@@ -177,8 +179,8 @@ export const DashboardView = ({ onNewInvoice, onNewProduct, onViewInvoice }) => 
       {
         label: 'Gross Sales (₹)',
         data: charts?.monthly_sales?.sales || [],
-        backgroundColor: '#2563EB',
-        borderRadius: 4,
+        backgroundColor: isDark ? '#3B82F6' : '#2563EB',
+        borderRadius: 5,
         maxBarThickness: 38,
       }
     ]
@@ -198,13 +200,13 @@ export const DashboardView = ({ onNewInvoice, onNewProduct, onViewInvoice }) => 
     scales: {
       x: {
         grid: { display: false },
-        ticks: { font: { family: 'Inter', size: 11 }, color: '#68706B' }
+        ticks: { font: { family: 'Inter', size: 11 }, color: isDark ? '#94A3B8' : '#64748B' }
       },
       y: {
-        grid: { color: '#EDE8DF' },
+        grid: { color: isDark ? 'rgba(148, 163, 184, 0.12)' : '#E2E8F0' },
         ticks: {
           font: { family: 'Inter', size: 11 },
-          color: '#68706B',
+          color: isDark ? '#94A3B8' : '#64748B',
           callback: (value) => '₹' + Number(value).toLocaleString('en-IN')
         }
       }
@@ -217,9 +219,9 @@ export const DashboardView = ({ onNewInvoice, onNewProduct, onViewInvoice }) => 
     datasets: [
       {
         data: charts?.payment_distribution?.counts || [0, 0, 0],
-        backgroundColor: ['#1D603A', '#A12620', '#B87352'],
+        backgroundColor: ['#10B981', '#EF4444', '#F59E0B'],
         borderWidth: 2,
-        borderColor: '#FFFFFF',
+        borderColor: isDark ? '#111827' : '#FFFFFF',
         hoverOffset: 4
       }
     ]
@@ -231,7 +233,7 @@ export const DashboardView = ({ onNewInvoice, onNewProduct, onViewInvoice }) => 
     plugins: {
       legend: {
         position: 'bottom',
-        labels: { font: { family: 'Inter', size: 11 }, color: '#292D2A', boxWidth: 12 }
+        labels: { font: { family: 'Inter', size: 11 }, color: isDark ? '#CBD5E1' : '#334155', boxWidth: 12 }
       }
     },
     cutout: '70%'
@@ -252,7 +254,7 @@ export const DashboardView = ({ onNewInvoice, onNewProduct, onViewInvoice }) => 
           justifyContent: 'space-between',
           flexWrap: 'wrap',
           gap: '12px',
-          backgroundColor: '#ffffff'
+          backgroundColor: 'var(--color-paper)'
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
@@ -269,14 +271,14 @@ export const DashboardView = ({ onNewInvoice, onNewProduct, onViewInvoice }) => 
 
           {/* Store Scope Toggle (Current Store vs Enterprise Consolidated) */}
           {isAdmin && businesses && businesses.length > 1 && (
-            <div style={{ display: 'flex', backgroundColor: '#F1F5F9', padding: '2px', borderRadius: '6px', border: '1px solid #E2E8F0' }}>
+            <div style={{ display: 'flex', backgroundColor: 'var(--color-stone-light)', padding: '2px', borderRadius: '6px', border: '1px solid var(--color-stone)' }}>
               <button
                 type="button"
                 onClick={() => setStoreScope('current')}
                 style={{
                   border: 'none',
-                  backgroundColor: storeScope === 'current' ? '#2563EB' : 'transparent',
-                  color: storeScope === 'current' ? '#FFFFFF' : '#475569',
+                  backgroundColor: storeScope === 'current' ? 'var(--color-copper)' : 'transparent',
+                  color: storeScope === 'current' ? '#FFFFFF' : 'var(--color-muted)',
                   padding: '4px 10px',
                   borderRadius: '4px',
                   fontSize: '11.5px',
@@ -291,8 +293,8 @@ export const DashboardView = ({ onNewInvoice, onNewProduct, onViewInvoice }) => 
                 onClick={() => setStoreScope('all')}
                 style={{
                   border: 'none',
-                  backgroundColor: storeScope === 'all' ? '#2563EB' : 'transparent',
-                  color: storeScope === 'all' ? '#FFFFFF' : '#475569',
+                  backgroundColor: storeScope === 'all' ? 'var(--color-copper)' : 'transparent',
+                  color: storeScope === 'all' ? '#FFFFFF' : 'var(--color-muted)',
                   padding: '4px 10px',
                   borderRadius: '4px',
                   fontSize: '11.5px',
@@ -324,7 +326,7 @@ export const DashboardView = ({ onNewInvoice, onNewProduct, onViewInvoice }) => 
                 onClick={() => handleRangeChange(preset.key)}
                 style={{
                   border: isSelected ? '1px solid var(--color-copper)' : '1px solid var(--color-stone)',
-                  backgroundColor: isSelected ? 'var(--color-copper)' : '#ffffff',
+                  backgroundColor: isSelected ? 'var(--color-copper)' : 'var(--color-paper)',
                   color: isSelected ? '#ffffff' : 'var(--color-charcoal)',
                   padding: '5px 12px',
                   borderRadius: '6px',
@@ -347,7 +349,7 @@ export const DashboardView = ({ onNewInvoice, onNewProduct, onViewInvoice }) => 
         <form
           onSubmit={handleApplyCustomRange}
           style={{
-            backgroundColor: '#F8F6F0',
+            backgroundColor: 'var(--color-stone-light)',
             border: '1px solid var(--color-stone)',
             padding: '12px 16px',
             borderRadius: '8px',
@@ -392,8 +394,8 @@ export const DashboardView = ({ onNewInvoice, onNewProduct, onViewInvoice }) => 
       {kpi.low_stock_count > 0 && (
         <div
           style={{
-            backgroundColor: '#FEF3C7',
-            border: '1px solid #FDE68A',
+            backgroundColor: 'var(--status-partial-bg)',
+            border: '1px solid var(--status-partial-border)',
             padding: '12px 18px',
             borderRadius: 'var(--radius-md)',
             marginBottom: '20px',
@@ -406,11 +408,11 @@ export const DashboardView = ({ onNewInvoice, onNewProduct, onViewInvoice }) => 
             <span style={{ fontSize: '11px', fontWeight: 700, backgroundColor: '#D97706', color: '#ffffff', padding: '2px 6px', borderRadius: '4px' }}>
               ALERT
             </span>
-            <div style={{ fontSize: '13px', color: '#92400E', fontWeight: 600 }}>
+            <div style={{ fontSize: '13px', color: 'var(--status-partial-text)', fontWeight: 600 }}>
               {kpi.low_stock_count} item{kpi.low_stock_count > 1 ? 's are' : ' is'} below minimum threshold or out of stock!
             </div>
           </div>
-          <button onClick={onNewProduct} className="btn btn-secondary btn-sm" style={{ borderColor: '#D97706', color: '#92400E' }}>
+          <button onClick={onNewProduct} className="btn btn-secondary btn-sm" style={{ borderColor: 'var(--status-partial-border)', color: 'var(--status-partial-text)' }}>
             Restock Inventory →
           </button>
         </div>
@@ -487,7 +489,7 @@ export const DashboardView = ({ onNewInvoice, onNewProduct, onViewInvoice }) => 
               <div className="card-title">Revenue Trend: {getRangeTitle()}</div>
               <div style={{ fontSize: '12px', color: 'var(--color-muted)' }}>Aggregated gross sales across selected time range</div>
             </div>
-            <span style={{ fontSize: '11px', color: 'var(--color-forest)', backgroundColor: '#E0E7FF', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
+            <span style={{ fontSize: '11px', color: 'var(--color-copper)', backgroundColor: 'var(--color-copper-subtle)', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
               Live Dynamic Chart
             </span>
           </div>
@@ -525,7 +527,7 @@ export const DashboardView = ({ onNewInvoice, onNewProduct, onViewInvoice }) => 
         </div>
 
         {!staff_performance || staff_performance.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '30px 10px', color: 'var(--color-muted)', fontSize: '13px', backgroundColor: '#F8F6F0', borderRadius: '8px' }}>
+          <div style={{ textAlign: 'center', padding: '30px 10px', color: 'var(--color-muted)', fontSize: '13px', backgroundColor: 'var(--color-stone-light)', borderRadius: '8px' }}>
             No employee sales recorded for {getRangeTitle()}. Select a wider date range to see staff sales records.
           </div>
         ) : (
@@ -584,7 +586,7 @@ export const DashboardView = ({ onNewInvoice, onNewProduct, onViewInvoice }) => 
                               title={`${tp.product_name} (${tp.quantity} sold • ₹${tp.revenue})`}
                               style={{
                                 fontSize: '11px',
-                                backgroundColor: '#F1EFE9',
+                                backgroundColor: 'var(--color-stone-light)',
                                 border: '1px solid var(--color-stone)',
                                 borderRadius: '4px',
                                 padding: '2px 8px',
@@ -692,7 +694,7 @@ export const DashboardView = ({ onNewInvoice, onNewProduct, onViewInvoice }) => 
           </div>
 
           {low_stock_alerts.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '30px 10px', color: '#166534', fontSize: '13px', backgroundColor: '#F0FDF4', borderRadius: '6px' }}>
+            <div style={{ textAlign: 'center', padding: '30px 10px', color: 'var(--status-paid-text)', fontSize: '13px', backgroundColor: 'var(--status-paid-bg)', border: '1px solid var(--status-paid-border)', borderRadius: '6px' }}>
               All products are healthy and above minimum thresholds.
             </div>
           ) : (
@@ -706,12 +708,12 @@ export const DashboardView = ({ onNewInvoice, onNewProduct, onViewInvoice }) => 
                     justifyContent: 'space-between',
                     padding: '8px 12px',
                     borderRadius: '6px',
-                    backgroundColor: item.stock_qty <= 0 ? '#FEE2E2' : '#FEF3C7',
-                    border: `1px solid ${item.stock_qty <= 0 ? '#FCA5A5' : '#FDE68A'}`
+                    backgroundColor: item.stock_qty <= 0 ? 'var(--status-unpaid-bg)' : 'var(--status-partial-bg)',
+                    border: `1px solid ${item.stock_qty <= 0 ? 'var(--status-unpaid-border)' : 'var(--status-partial-border)'}`
                   }}
                 >
                   <div>
-                    <div style={{ fontSize: '12.5px', fontWeight: 700, color: item.stock_qty <= 0 ? '#991B1B' : '#92400E' }}>
+                    <div style={{ fontSize: '12.5px', fontWeight: 700, color: item.stock_qty <= 0 ? 'var(--status-unpaid-text)' : 'var(--status-partial-text)' }}>
                       {item.name}
                     </div>
                     <div style={{ fontSize: '11px', color: 'var(--color-muted)' }}>
@@ -723,7 +725,7 @@ export const DashboardView = ({ onNewInvoice, onNewProduct, onViewInvoice }) => 
                       style={{
                         fontSize: '12px',
                         fontWeight: 800,
-                        color: item.stock_qty <= 0 ? '#991B1B' : '#92400E',
+                        color: item.stock_qty <= 0 ? 'var(--status-unpaid-text)' : 'var(--status-partial-text)',
                         fontFamily: 'var(--font-heading)'
                       }}
                     >
