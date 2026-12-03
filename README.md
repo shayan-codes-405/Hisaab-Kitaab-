@@ -13,11 +13,7 @@ Experience the live multi-tenant retail operating system:
 * **Backend REST API Interactive Docs (Swagger UI):** [https://hisabkitab-backend.onrender.com/docs](https://hisabkitab-backend.onrender.com/docs)
 * **API Health Verification:** [https://hisabkitab-backend.onrender.com/api/health](https://hisabkitab-backend.onrender.com/api/health)
 
-> **Evaluator Quick-Access Credentials:**
-> * **Username:** `admin`
-> * **Password:** `admin123`
-> * **Role:** Store Administrator (Full Access across Multi-Branch Switcher, Staff RBAC, Audit Trays, and Billing)
-
+#Please make the sign up fisrt for using this webapp
 ---
 
 ## System Overview & Executive Showcase
